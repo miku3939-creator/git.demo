@@ -1,0 +1,11 @@
+apple
+banana
+cherry
+date
+elderberry
+Hello
+World
+abc
+abc
+hello
+world

@@ -54,12 +54,98 @@
 【评分标准】
 
         共10个测试用例，每通过一个测试得10分。*/
-#include<iostream>
-#include<fstream>
-#include<sstream>
-#include<string>
-#include<queue>
+#include <iostream>
+#include <fstream>
+#include <vector>
 using namespace std;
-int main(){
 
+const int INF = 0x3f3f3f3f;
+
+int main()
+{
+    ifstream in("in.txt");
+
+    int n;
+
+    while (in >> n)
+    {
+        if (n == 0)
+            break;
+
+        vector<vector<int>> dist(n + 1, vector<int>(n + 1, INF));
+
+        for (int i = 1; i <= n; i++)
+            dist[i][i] = 0;
+
+        for (int i = 1; i <= n; i++)
+        {
+            int m;
+            in >> m;
+
+            for (int j = 0; j < m; j++)
+            {
+                int v, w;
+                in >> v >> w;
+
+                dist[i][v] = w;
+            }
+        }
+
+        // Floyd
+        for (int k = 1; k <= n; k++)
+        {
+            for (int i = 1; i <= n; i++)
+            {
+                for (int j = 1; j <= n; j++)
+                {
+                    if (dist[i][k] != INF &&
+                        dist[k][j] != INF &&
+                        dist[i][k] + dist[k][j] < dist[i][j])
+                    {
+                        dist[i][j] =
+                            dist[i][k] + dist[k][j];
+                    }
+                }
+            }
+        }
+
+        int bestPerson = -1;
+        int bestTime = INF;
+
+        for (int i = 1; i <= n; i++)
+        {
+            int mx = 0;
+            bool ok = true;
+
+            for (int j = 1; j <= n; j++)
+            {
+                if (dist[i][j] == INF)
+                {
+                    ok = false;
+                    break;
+                }
+
+                if (dist[i][j] > mx)
+                    mx = dist[i][j];
+            }
+
+            if (ok && mx < bestTime)
+            {
+                bestTime = mx;
+                bestPerson = i;
+            }
+        }
+
+        if (bestPerson == -1)
+        {
+            cout << "disjoint" << endl;
+        }
+        else
+        {
+            cout << bestPerson << " "
+                 << bestTime << endl;
+        }
+    }
+
+    return 0;
 }

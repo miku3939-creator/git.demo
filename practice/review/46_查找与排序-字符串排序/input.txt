@@ -1,0 +1,14 @@
+5
+banana
+apple
+cherry
+date
+elderberry
+3
+Hello
+World
+abc
+3
+hello
+world
+abc

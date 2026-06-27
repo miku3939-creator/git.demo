@@ -1,0 +1,7 @@
+6
+INSERT apple 5
+INSERT banana 3
+SEARCH apple
+INSERT apple 10
+SEARCH apple
+DELETE banana

@@ -66,96 +66,82 @@ public:
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <queue>
 #include <vector>
 using namespace std;
-struct anode
+#define INF 0x3f3f3f3f
+void Dijkstra(vector<vector<int>> g, int n, int v)
 {
-    int adjvex;
-    int w;
-    anode *nextarc;
-    anode(int a, int w) : adjvex(a), w(w), nextarc(nullptr) {}
-};
-struct vnode
-{
-    anode *fa;
-    vnode() : fa(nullptr) {}
-};
-struct graph
-{
-    int n;
-    vector<vnode> list;
-    void insert(int u, int v, int w)
+    vector<int> dist(n + 1); // 存原点到每个点的最短距离
+    vector<int> flag(n + 1); // 标记是否已确定
+    for (int i = 1; i <= n; i++)
     {
-        if (list[u].fa == nullptr)
+        if (g[v][i] == 0)
         {
-            list[u].fa = new anode(v,w);
+            if (v == i)
+                dist[i] = 0;
+            else
+                dist[i] = INF;
         }
         else
-        {
-            anode *p = new anode(v,w);
-            p->nextarc = list[u].fa;
-            list[u].fa= p;
-        }
+            dist[i] = g[v][i];
+        flag[i] = 0;
     }
-    graph(int n) : n(n)
+    flag[v] = 1;
+    dist[v] = 0;
+    // 每次找离原点最近的点
+    for (int i = 1; i < n; i++)
     {
-        list.resize(n);
-    }
-};
-
-int networkDelayTime(graph& g, int n, int K) {
-    vector<int> dist(n + 1, INT_MAX);
-    vector<bool> visited(n + 1, false);
-    dist[K] = 0;
-    
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-    pq.push({0, K});
-    
-    while (!pq.empty()) {
-        int d = pq.top().first;
-        int u = pq.top().second;
-        pq.pop();
-        
-        if (visited[u]) continue;
-        visited[u] = true;
-        
-        anode *p = g.list[u].fa;
-        while (p != nullptr) {
-            int v = p->adjvex;
-            int w = p->w;
-            if (dist[u] + w < dist[v]) {
-                dist[v] = dist[u] + w;
-                pq.push({dist[v], v});
+        int min = INF; // 存最小值
+        int k = -1;    // 最小值对应的点
+        for (int j = 1; j <= n; j++)
+        {
+            if (flag[j] == 0 && dist[j] < min)
+            {
+                min = dist[j];
+                k = j;
             }
-            p = p->nextarc;
+        }
+        if (k == -1)
+            break; // 防止不连通导致越界
+        flag[k] = 1;
+        for (int j = 1; j <= n; j++)
+        {
+            if (flag[j] == 0 && g[k][j] != 0 && dist[k] + g[k][j] < dist[j])
+            {
+                dist[j] = dist[k] + g[k][j];
+            }
         }
     }
-    
-    int maxDist = 0;
-    for (int i = 1; i <= n; i++) {
-        if (dist[i] == INT_MAX) return -1;  // 有结点不可达
-        if (dist[i] > maxDist) maxDist = dist[i];
+    int max = -1;
+    for (int j = 1; j <= n; j++)
+    {
+        if (dist[j] == INF)
+        {
+            cout << -1 << endl;
+            return;
+        }
+        if (dist[j] != INF && dist[j] > max)
+        {
+            max = dist[j];
+        }
     }
-    return maxDist;
+    cout << max << endl;
 }
 int main()
 {
     ifstream in("in.txt");
     int n, sv, u, v, w;
-    in >> n>>sv;
-    graph g(n);
+    in >> n >> sv;
     in.ignore();
+    vector<vector<int>> g(n + 1, vector<int>(n + 1, INF));
     string line;
     while (getline(in, line))
     {
         stringstream ss(line);
         ss >> u >> v >> w;
-        g.insert(u,v,w);
+        g[u][v] = w;
     }
-    
-    int result = networkDelayTime(g, n, K);
-    cout << result << endl;
-    
+    Dijkstra(g, n, sv);
+
     return 0;
 }
