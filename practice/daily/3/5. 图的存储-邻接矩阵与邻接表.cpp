@@ -32,3 +32,41 @@
 
 七、类库使用要求
 可以使用vector。*/
+#include <iostream>
+#include <vector>
+#define maxv 101
+using namespace std;
+int main()
+{
+    int n, m;
+    cin >> n >> m;
+    vector<vector<int>> G(n + 1, vector<int>(n + 1, 0));
+    vector<int> g[maxv];
+    int u, v;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v;
+        G[u][v] = 1;
+        G[v][u] = 1;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+
+    for (int i = 1; i <= n; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            cout << G[i][j] << ' ';
+        }
+        cout << endl;
+    }
+    for (int i = 1; i <= n; i++)
+    {
+        cout << i << ':';
+        for (int v : g[i])
+        {
+            cout << v << ' ';
+        }
+        cout << endl;
+    }
+}

@@ -40,3 +40,55 @@ NO 3
 
 十、类库使用要求
 可以使用vector、queue。使用DFS或BFS遍历。*/
+#include <iostream>
+#include <vector>
+#include <queue>
+#define maxv 1001
+using namespace std;
+vector<int> g[maxv];
+int s[maxv];
+void bfs(int u, int &cnt)
+{
+    if (s[u] == 0)
+    {
+        cnt++;
+        s[u] = 1;
+        queue<int> q;
+        q.push(u);
+        while (!q.empty())
+        {
+            int w = q.front();
+            q.pop();
+            for (int v : g[w])
+            {
+                if (s[v] == 0)
+                {
+                    q.push(v);
+                    s[v] = 1;
+                }
+            }
+        }
+    }
+}
+int main()
+{
+    int n, m;
+    cin >> n >> m;
+    int u, v;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    int cnt = 0;
+    for (int i = 1; i <= n; i++)
+    {
+        bfs(i, cnt);
+    }
+    if(cnt==1)cout<<"YES"<<endl;
+    else{
+        cout<<"NO"<<' '<<cnt<<endl;
+    }
+    return 0;
+}

@@ -30,3 +30,62 @@ Kruskal算法-最小生成树
 
 八、类库使用要求
 可以使用vector、algorithm。必须实现并查集。*/
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+struct edge
+{
+    int u, v, w;
+    edge(int u, int v, int w) : u(u), v(v), w(w) {}
+};
+
+int find(vector<int> &e, int x)
+{
+    if (e[x] == x)
+        return x;
+    else
+        return e[x] = find(e, e[x]);
+}
+
+int kruskal(vector<edge> &e, int n)
+{
+    sort(e.begin(), e.end(), [](edge &a, edge &b)
+         { return a.w < b.w; });
+    vector<int> p(n + 1);
+    for (int i = 0; i < n; i++)
+    {
+        p[i] = i;
+    }
+    int sum = 0, cnt = 0;
+    for (auto x : e)
+    {
+        int u = x.u;
+        int v = x.v;
+        if (p[u] != p[v])
+        {
+            p[v] = p[u];
+            sum += x.w;
+            cnt++;
+        }
+    }
+    if (cnt < n - 1)
+        return -1;
+    return sum;
+}
+
+int main()
+{
+    int n, m;
+    int u, v, w;
+    cin >> n >> m;
+    vector<edge> e;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v >> w;
+        e.push_back(edge(u, v, w));
+    }
+
+    cout << kruskal(e, n) << endl;
+    return 0;
+}

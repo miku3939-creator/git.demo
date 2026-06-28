@@ -101,7 +101,6 @@ int main() {
         return 0;
     }
 
-    // 找出汇点最长路径
     int ans = 0;
     for (int i = 1; i <= n; i++) {
         if (outdegree[i] == 0)

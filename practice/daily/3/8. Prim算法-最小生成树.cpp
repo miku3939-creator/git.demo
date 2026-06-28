@@ -30,3 +30,71 @@ Prim算法-最小生成树
 
 八、类库使用要求
 可以使用vector、priority_queue。使用堆优化的Prim算法。*/
+#include <iostream>
+#include <vector>
+#include <queue>
+#define maxv 1001
+#define inf 0x3f3f3f3f
+using namespace std;
+vector<pair<int, int>> g[maxv];
+using p = pair<int, int>;
+int prim(int u, int n)
+{
+    priority_queue<p, vector<p>, greater<p>> q;
+    vector<int> lowcost(n + 1, inf);
+    vector<int> visited(n + 1);
+    lowcost[u] = 0;
+    visited[u] = 1;
+    for (auto e : g[u])
+    {
+        q.push(e);
+        int w = e.first;
+        int v = e.second;
+        lowcost[v] = w;
+    }
+
+    int sum = 0, cnt = 0;
+
+    while (!q.empty())
+    {
+        auto e = q.top();
+        q.pop();
+        int w = e.first;
+        int v = e.second;
+
+        if (visited[v] != 0)
+            continue;
+
+        sum += w;
+        cnt++;
+        visited[v] = 1;
+        for (auto e : g[v])
+        {
+            int w2 = e.first;
+            int v2 = e.second;
+
+            if (visited[v2] == 0 && w2<lowcost[v2])
+            {
+                lowcost[v2] =w2;
+                q.push({w2, v2});
+            }
+        }
+    }
+    if (cnt < n - 1)
+        return -1;
+    return sum;
+}
+
+int main()
+{
+    int n, m, u, v, w;
+    cin >> n >> m;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v >> w;
+        g[u].push_back({w, v});
+        g[v].push_back({w, u});
+    }
+    cout << prim(1, n) << endl;
+    return 0;
+}

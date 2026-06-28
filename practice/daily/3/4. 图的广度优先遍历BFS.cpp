@@ -50,3 +50,55 @@ BFS遍历（从1开始，邻接点按编号升序）：
 
 八、类库使用要求
 可以使用vector、queue。必须手动实现BFS。*/
+#include <iostream>
+#include <vector>
+#include <queue>
+#define maxv 1001
+using namespace std;
+vector<int> g[maxv];
+int s[maxv];
+void bfs(int u)
+{
+    if (s[u] == 0)
+    {
+        s[u] = 1;
+        cout << u << ' ';
+        queue<int> q;
+        q.push(u);
+        while (!q.empty())
+        {
+            int w = q.front();
+            q.pop();
+            for (int v : g[w])
+            {
+                if (s[v] == 0)
+                {
+                    q.push(v);
+                    cout << v << ' ';
+                    s[v] = 1;
+                }
+            }
+        }
+    }
+}
+int main()
+{
+    int n, m;
+    cin >> n >> m;
+    int u, v;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    int b;
+    cin >> b;
+    bfs(b);
+    for (int i = 1; i <= n; i++)
+    {
+        bfs(i);
+    }
+    cout << endl;
+    return 0;
+}

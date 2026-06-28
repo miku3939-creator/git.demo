@@ -48,3 +48,42 @@ DFS遍历（从1开始，邻接点按编号升序）：
 
 八、类库使用要求
 可以使用vector。必须手动实现DFS递归或迭代。*/
+#include <iostream>
+#include <vector>
+#define maxv 1001
+using namespace std;
+vector<int> g[maxv];
+int s[maxv];
+void dfs(int u)
+{
+    if (s[u]==0)
+    {
+        s[u] = 1;
+        cout << u << ' ';
+        for (int v : g[u])
+        {
+            if (s[v] == 0)
+                dfs(v);
+        }
+    }
+}
+int main()
+{
+    int n, m;
+    cin >> n >> m;
+    int u, v;
+    for (int i = 0; i < m; i++)
+    {
+        cin >> u >> v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    int b;cin>>b;
+    dfs(b);
+    for (int i = 1; i <= n; i++)
+    {
+        dfs(i);
+    }
+    cout << endl;
+    return 0;
+}
